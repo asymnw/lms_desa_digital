@@ -30,4 +30,14 @@ class HeadOfFamily extends Model
     return $this->hasMany(FamilyMember::class);
     }
 
+    public function sosialAssistanceRecipients()
+    {
+        return $this->hasMany(SosialAssistanceRecipient::class);
+    }
+
+    public function eventParticipants()
+    {
+        return $this->hasMany(EventParticipant::class);
+    }
+
 }

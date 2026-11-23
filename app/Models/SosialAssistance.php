@@ -18,4 +18,9 @@ class SosialAssistance extends Model
     'description',
     'is_available'
     ];
+
+    public function recipients()
+    {
+        return $this->hasMany(SosialAssistanceRecipient::class);
+    }
 }
