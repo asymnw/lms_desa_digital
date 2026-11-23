@@ -43,6 +43,12 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    public function scopeSearch($query, $search)
+    {
+        return $query->where('name', 'Like', '%' .$search. '%')
+        ->orwhere('email', 'Like', '%' .$search. '%');
+    }
+
     public function headOfFamily()
     {
         return $this->hasOne(HeadOfFamily::class);
@@ -51,5 +57,10 @@ class User extends Authenticatable
     public function familyMembers()
     {
         return $this->hasOne(FamilyMember::class);
+    }
+
+    public function developmentApplicants()
+    {
+        return $this->hasMany(DevelopmentApplicant::class);
     }
 }
