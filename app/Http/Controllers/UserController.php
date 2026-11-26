@@ -23,12 +23,30 @@ class UserController extends Controller
                 $request->limit,
                 true
             );
-            
+
+            Return ResponseHelper :: jsonResponse (true, 'Data User Berhasil Diambil', UserResource::collection($users, 200));
         } catch(\Exception $e){
             return ResponseHelper::jsonResponse(false, $e->getMessage(), null, 500);
         }
     }
+    public function getAllPaginated (Request $request)
+    {
+        $request = $request->validate([
+        'search' => 'nullable|string',
+        'row_per_page' => 'required|integer'
+        ]);
 
+        try {
+            $users = $this->userRepository->getAllPaginated(
+                $request['search'] ?? null,
+                $request[$row_per_page]
+            );
+
+            Return ResponseHelper :: jsonResponse (true, 'Data User Berhasil Diambil', PaginateResource::make($users, UserResource::class, 200));
+        } catch(\Exception $e){
+            return ResponseHelper::jsonResponse(false, $e->getMessage(), null, 500);
+        }
+    }
     /**
      * Store a newly created resource in storage.
      */
@@ -57,6 +75,7 @@ class UserController extends Controller
      * Remove the specified resource from storage.
      */
     public function destroy(string $id)
+
     {
         //
     }
