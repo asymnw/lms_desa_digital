@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
 
             $table->uuid('social_assistance_id');
-            $table->foreign('social_assistance_id')->references('id')->on('social_assistances');
+            $table->foreign('social_assistance_id')->references('id')->on('sosial_assistances');
 
             $table->uuid('head_of_family_id');
             $table->foreign('head_of_family_id')->references('id')->on('head_of_families');

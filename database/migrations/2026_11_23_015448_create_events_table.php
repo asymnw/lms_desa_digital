@@ -13,7 +13,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('events', function (Blueprint $table) {
-            $table->uuid('id')->primary;
+            $table->uuid('id')->primary();
             $table->string('thumbnail');
             $table->string('name');
             $table->longText('description');

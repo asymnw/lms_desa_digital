@@ -12,7 +12,7 @@ class DevelopmentApplicant extends Model
         'development_id',
         'user_id',
         'status'
-    ]
+    ];
 
     public function development()
     {
