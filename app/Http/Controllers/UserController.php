@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\ResponseHelper;
+use App\Http\Resources\UserResource;
 use App\Interfaces\UserRepositoryInterface;
 use Illuminate\Http\Request;
+use App\Http\Resources\PaginateResource;
 
 class UserController extends Controller
 {
@@ -24,7 +27,7 @@ class UserController extends Controller
                 true
             );
 
-            Return ResponseHelper :: jsonResponse (true, 'Data User Berhasil Diambil', UserResource::collection($users, 200));
+            return ResponseHelper::jsonResponse (true, 'Data User Berhasil Diambil', UserResource::collection($users), 200);
         } catch(\Exception $e){
             return ResponseHelper::jsonResponse(false, $e->getMessage(), null, 500);
         }
@@ -39,10 +42,10 @@ class UserController extends Controller
         try {
             $users = $this->userRepository->getAllPaginated(
                 $request['search'] ?? null,
-                $request[$row_per_page]
+                $request['row_per_page']
             );
 
-            Return ResponseHelper :: jsonResponse (true, 'Data User Berhasil Diambil', PaginateResource::make($users, UserResource::class, 200));
+            Return ResponseHelper :: jsonResponse (true, 'Data User Berhasil Diambil', PaginateResource::make($users, UserResource::class), 200);
         } catch(\Exception $e){
             return ResponseHelper::jsonResponse(false, $e->getMessage(), null, 500);
         }
