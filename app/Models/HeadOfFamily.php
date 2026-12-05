@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Traits\UUID;
 
 class HeadOfFamily extends Model
 {
-    use softDeletes, UUID;
+    use SoftDeletes, UUID;
 
     protected $fillable = [
     'user_id',
