@@ -74,9 +74,16 @@ class UserController extends Controller
         }
     }
 
-    public function store(Request $request)
+    public function store(UserStoreRequest $request)
     {
-        //
+        $request = $request->validated();
+
+        try{
+             $request = $this->userRepository->create($request);
+             return ResponseHelper::jsonResponse(true, 'User berhasil ditambahkan', new UserResource($user), 201)
+        } catch (\Exception $e){
+          return ResponseHelper::jsonResponse(false,$e->getMessage(), null, 500);
+        }
     }
 
     public function show(string $id)
