@@ -34,7 +34,12 @@ class UserStoreRequest extends FormRequest
     public function massages()
     {
         return [
-            
-        ]
+          'required' => 'attribute harus diisi',
+          'string' => 'atrribute harus berupa string',
+          'max' => 'attribute maksimal:max karakter',
+          'min' => 'atrribute minimal:min karakter',
+          'unique' => 'attribute sudah ada',
+          'email' => 'atrribute harus berupa email',
+        ];
     }
 }
